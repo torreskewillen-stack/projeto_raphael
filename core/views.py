@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from .models import Produto
-from .forms import MensagemContatoForm
+from .forms import MensagemContatoForm, ProdutoForm
 
 def home(request):
     produtos = Produto.objects.filter(ativo=True,destaque=True )
@@ -92,3 +92,57 @@ def logout_usuario(request):
         return redirect('home')
 
     return redirect('home')
+
+def cadastrar_produto(request):
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect('listar_produtos')
+
+    else:
+        form = ProdutoForm()
+
+    return render(request, 'core/produto_form.html', {
+        'form': form
+    })
+
+def listar_produtos(request):
+    produtos = Produto.objects.all()
+
+    return render(request, 'core/listar_produtos.html', {
+        'produtos': produtos
+    })
+
+def editar_produto(request, id):
+    produto = get_object_or_404(Produto, id=id)
+
+    if request.method == 'POST':
+        form = ProdutoForm(
+            request.POST,
+            request.FILES,
+            instance=produto
+        )
+
+        if form.is_valid():
+            form.save()
+            return redirect('listar_produtos')
+
+    else:
+        form = ProdutoForm(instance=produto)
+
+    return render(request, 'core/produto_form.html', {
+        'form': form
+    })
+
+def excluir_produto(request, id):
+    produto = get_object_or_404(Produto, id=id)
+
+    if request.method == 'POST':
+        produto.delete()
+        return redirect('listar_produtos')
+
+    return render(request, 'core/confirmar_exclusao.html', {
+        'produto': produto
+    })
