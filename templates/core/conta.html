@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+
+{% block title %}Minha Conta | BellaStyle{% endblock %}
+
+
+{% block content %}
+
+<div class="conta-container">
+    <div class="conta-card">
+        <h1>Minha Conta</h1>
+
+        <p>Bem-vinda, {{ usuario.username }}!</p>
+
+        <p>Aqui você pode acompanhar suas informações.</p>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-sair">Sair da conta</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
