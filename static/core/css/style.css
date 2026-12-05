@@ -188,3 +188,388 @@ footer p {
     }
 }
 
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #d96b91;
+    box-shadow: 0 0 0 3px rgba(217, 107, 145, 0.15);
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+form button[type="submit"] {
+    width: 100%;
+    padding: 13px;
+    background-color: #d96b91;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+form button[type="submit"]:hover {
+    background-color: #c6537b;
+    transform: translateY(-2px);
+}
+
+.mensagem {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.mensagem.success {
+    background-color: #e8f7ed;
+    color: #267342;
+    border: 1px solid #b8e3c5;
+}
+
+.mensagem.error {
+    background-color: #fdeaea;
+    color: #a83232;
+    border: 1px solid #f2bcbc;
+}
+
+.mensagem.warning {
+    background-color: #fff5df;
+    color: #856404;
+    border: 1px solid #ffe3a3;
+}
+
+.mensagem.info {
+    background-color: #e8f2fc;
+    color: #245b91;
+    border: 1px solid #bfd8f2;
+}
+
+.login-cadastro {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.login-cadastro a {
+    color: #d96b91;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-cadastro a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .form-group input {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    form button[type="submit"] {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
+
+.conta-container {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+.conta-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.conta-card h1 {
+    color: #c6537b;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.conta-card p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.btn-sair {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #d96b91;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-sair:hover {
+    background: #b94770;
+    transform: translateY(-2px);
+}
+
+.login-container {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.login-card h1,
+.login-card h2 {
+    text-align: center;
+    color: #c6537b;
+    margin-bottom: 25px;
+}
+
+.login-card form button[type="submit"] {
+    width: 100%;
+}
+
+.login-card .login-cadastro {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.busca-produtos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.busca-produtos input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid #e2c4cf;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.busca-produtos input:focus {
+    border-color: #d96b91;
+    box-shadow: 0 0 0 3px rgba(217, 107, 145, 0.15);
+}
+
+.busca-produtos input::placeholder {
+    color: #aaa;
+}
+
+.busca-produtos button {
+    padding: 14px 22px;
+    background: #d96b91;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.busca-produtos button:hover {
+    background: #c6537b;
+    transform: translateY(-2px);
+}
+
+.sem-produtos {
+    text-align: center;
+    padding: 35px 15px;
+    color: #777;
+    font-size: 16px;
+}
+
+@media (max-width: 480px) {
+    .busca-produtos {
+        flex-direction: column;
+    }
+
+    .busca-produtos input,
+    .busca-produtos button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .conta-card,
+    .login-card {
+        padding: 25px 20px;
+    }
+}
+
+
+/* =====================================
+   AJUSTES FINAIS - BELLA STYLE
+===================================== */
+
+/* MINHA CONTA */
+
+.conta-card {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+.conta-card h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.conta-card .btn-sair {
+    width: auto;
+    min-width: 160px;
+    margin-top: 20px;
+    padding: 13px 25px;
+}
+
+/* ENTRAR */
+
+.login-container {
+    min-height: 65vh;
+}
+
+.login-card {
+    max-width: 430px;
+}
+
+.login-card .login-cadastro {
+    margin-top: 25px;
+    line-height: 1.6;
+}
+
+.login-card .login-cadastro a {
+    color: #c96f8c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-card .login-cadastro a:hover {
+    color: #a94e6d;
+    text-decoration: underline;
+}
+
+/* PESQUISA DE PRODUTOS */
+
+.busca-produtos {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.busca-produtos input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #e8a6b8;
+    border-radius: 8px;
+    background: white;
+    font-size: 15px;
+}
+
+.busca-produtos input:focus {
+    outline: none;
+    border-color: #c96f8c;
+    box-shadow: 0 0 0 3px #e8a6b830;
+}
+
+.busca-produtos button[type="submit"] {
+    width: auto;
+    flex: 0 0 auto;
+    height: 48px;
+    padding: 0 25px;
+    background-color: #c96f8c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.busca-produtos button[type="submit"]:hover {
+    background-color: #a94e6d;
+    transform: translateY(-2px);
+}
+
+.sem-produtos {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 15px;
+    color: #713d50;
+    font-size: 16px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .conta-card {
+        padding: 30px 20px;
+    }
+
+    .busca-produtos {
+        flex-direction: column;
+    }
+
+    .busca-produtos input,
+    .busca-produtos button[type="submit"] {
+        width: 100%;
+        flex: auto;
+    }
+}

@@ -10,4 +10,5 @@ urlpatterns = [
     path('cadastro/', views.cadastro, name='cadastro'),
     path('conta/', views.conta, name='conta'),
     path('contato/', views.contato, name='contato'),
+    path('logout/', views.logout_usuario, name='logout'),
 ]
