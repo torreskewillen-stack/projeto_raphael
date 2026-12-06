@@ -1,0 +1,38 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Excluir Produto | BellaStyle{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <div class="admin-form-card">
+
+        <h1 class="titulo">Excluir produto</h1>
+
+        <p>
+            Tem certeza de que deseja excluir o produto
+            <strong>{{ produto.nome }}</strong>?
+        </p>
+
+        <p>Essa ação não poderá ser desfeita.</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button type="submit" class="btn-excluir">
+                Sim, excluir produto
+            </button>
+
+            <a href="{% url 'admin_produtos' %}" class="btn-voltar">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

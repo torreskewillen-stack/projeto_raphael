@@ -1,0 +1,74 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Gerenciar Produtos | BellaStyle{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <h1 class="titulo">Gerenciamento de Produtos</h1>
+
+    <p class="admin-descricao">
+        Gerencie os produtos cadastrados na BellaStyle.
+    </p>
+
+    <a href="{% url 'admin_produto_criar' %}" class="botao">
+        + Cadastrar novo produto
+    </a>
+
+    <div class="admin-tabela-container">
+
+        <table class="admin-tabela">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Preço</th>
+                    <th>Estoque</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.nome }}</td>
+                    <td>R$ {{ produto.preco }}</td>
+                    <td>{{ produto.estoque }}</td>
+
+                    <td>
+                        {% if produto.ativo %}
+                            <span class="status-ativo">Ativo</span>
+                        {% else %}
+                            <span class="status-inativo">Inativo</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="admin-acoes">
+                        <a href="{% url 'admin_produto_editar' produto.id %}"
+                           class="btn-editar">
+                            Editar
+                        </a>
+
+                        <a href="{% url 'admin_produto_excluir' produto.id %}"
+                           class="btn-excluir">
+                            Excluir
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        Nenhum produto cadastrado.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

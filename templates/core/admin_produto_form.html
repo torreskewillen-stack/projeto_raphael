@@ -1,0 +1,48 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}{{ titulo }} | BellaStyle{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <div class="admin-form-card">
+
+        <h1 class="titulo">{{ titulo }}</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% for campo in form %}
+                <div class="admin-campo">
+
+                    {{ campo.label_tag }}
+                    {{ campo }}
+
+                    {% if campo.help_text %}
+                        <small>{{ campo.help_text }}</small>
+                    {% endif %}
+
+                    {% for erro in campo.errors %}
+                        <p class="erro-campo">{{ erro }}</p>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="botao">
+                Salvar produto
+            </button>
+
+            <a href="{% url 'admin_produtos' %}" class="btn-voltar">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
