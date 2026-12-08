@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BellaStyle{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=3">
+    {% block estilo %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="{% url 'home' %}">BellaStyle</a>
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Início</a>
+            <a href="{% url 'produtos' %}">Produtos</a>
+            <a href="{% url 'carrinho' %}">Carrinho</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'conta' %}">Minha Conta</a>
+            {% else %}
+                <a href="{% url 'login' %}">Entrar</a>
+            {% endif %}
+            <a href="{% url 'contato' %}">Contato</a>
+            {% if user.is_authenticated and user.is_staff %}
+                <a href="{% url 'admin_produtos' %}">Administrar</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 BellaStyle - Todos os direitos reservados.</p>
+        <p>Moda, estilo e beleza em um só lugar!</p>
+    </footer>
+
+    <script src="{% static 'core/js/script.js' %}?v=3"></script>
+    {% block javascript %}{% endblock %}
+
+</body>
+</html>
