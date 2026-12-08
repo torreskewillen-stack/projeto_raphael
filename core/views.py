@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 from .models import Produto
 from .forms import MensagemContatoForm, ProdutoForm
 
@@ -44,23 +44,42 @@ def login_usuario(request):
 
     return render(request, 'core/login.html')
 
+
 def cadastro(request):
     if request.user.is_authenticated:
         return redirect('home')
 
+    erro = ''
+
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request,'Cadastro realizado com sucesso!')
+        nome = request.POST.get('nome', '').strip()
+        email = request.POST.get('email', '').strip()
+        senha = request.POST.get('senha', '')
+        confirmar_senha = request.POST.get('confirmar_senha', '')
+
+        if not nome or not email or not senha or not confirmar_senha:
+            erro = 'Preencha todos os campos.'
+
+        elif senha != confirmar_senha:
+            erro = 'As senhas não coincidem.'
+
+        elif User.objects.filter(username=nome).exists():
+            erro = 'Esse nome já está cadastrado.'
+
+        elif User.objects.filter(email=email).exists():
+            erro = 'Esse e-mail já está cadastrado.'
+
+        else:
+            User.objects.create_user(
+                username=nome,
+                email=email,
+                password=senha
+            )
+            messages.success(request, 'Cadastro realizado com sucesso!')
             return redirect('login')
 
-        messages.error(request,'Verifique os dados informados.')
+    return render(request, 'core/cadastro.html', {'erro': erro})
 
-    else:
-        form = UserCreationForm()
-
-    return render(request, 'core/cadastro.html', {'form': form})
 
 @login_required(login_url='login')
 def conta(request):
