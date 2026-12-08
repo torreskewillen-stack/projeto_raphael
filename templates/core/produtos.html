@@ -7,6 +7,19 @@
 
 <h2 class="titulo">Nossos Produtos</h2>
 
+<form method="GET" action="{% url 'produtos' %}" class="busca-produtos">
+    <input
+        type="text"
+        name="busca"
+        placeholder="Pesquisar por um produto..."
+        value="{{ busca }}"
+    >
+
+    <button type="submit">
+        Pesquisar
+    </button>
+</form>
+
 <section class="produtos">
     {% for produto in produtos %}
         <div class="card-produto">
@@ -22,12 +35,12 @@
             <p class="preco">
                 R$ {{ produto.preco }}
             </p>
-            <a href="{% url 'produto' %}" class="botao">
+            <a href="{% url 'produto' produto.id %}" class="botao">
                 Ver detalhes
             </a>
         </div>
     {% empty %}
-        <p>Nenhum produto cadastrado no momento.</p>
+        <p class="sem-produtos">Nenhum produto encontrado. Tente pesquisar por outro nome!</p>
     {% endfor %}
 </section>
 

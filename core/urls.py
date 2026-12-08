@@ -13,28 +13,8 @@ urlpatterns = [
     path('contato/', views.contato, name='contato'),
     path('logout/', views.logout_usuario, name='logout'),
 
-    # Área administrativa de produtos
-    path(
-        'administracao/produtos/',
-        views.admin_produtos,
-        name='admin_produtos'
-    ),
-
-    path(
-        'administracao/produtos/novo/',
-        views.admin_produto_criar,
-        name='admin_produto_criar'
-    ),
-
-    path(
-        'administracao/produtos/editar/<int:id>/',
-        views.admin_produto_editar,
-        name='admin_produto_editar'
-    ),
-
-    path(
-        'administracao/produtos/excluir/<int:id>/',
-        views.admin_produto_excluir,
-        name='admin_produto_excluir'
-    ),
+    path('administracao/produtos/',views.admin_produtos,name='admin_produtos'),
+    path('administracao/produtos/novo/',views.admin_produto_criar,name='admin_produto_criar'),
+    path('administracao/produtos/editar/<int:id>/',views.admin_produto_editar,name='admin_produto_editar'),
+    path('administracao/produtos/excluir/<int:id>/',views.admin_produto_excluir,name='admin_produto_excluir'),
 ]

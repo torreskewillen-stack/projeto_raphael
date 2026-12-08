@@ -150,7 +150,6 @@ def excluir_produto(request, id):
 def administrador(user):
     return user.is_authenticated and user.is_staff
 
-
 @user_passes_test(administrador, login_url='login')
 def admin_produtos(request):
     lista_produtos = Produto.objects.all().order_by('nome')
@@ -158,7 +157,6 @@ def admin_produtos(request):
     return render(request, 'core/admin_produtos.html', {
         'produtos': lista_produtos
     })
-
 
 @user_passes_test(administrador, login_url='login')
 def admin_produto_criar(request):
@@ -173,11 +171,7 @@ def admin_produto_criar(request):
     else:
         form = ProdutoForm()
 
-    return render(request, 'core/admin_produto_form.html', {
-        'form': form,
-        'titulo': 'Cadastrar produto'
-    })
-
+    return render(request, 'core/admin_produto_form.html', {'form': form,'titulo': 'Cadastrar produto'})
 
 @user_passes_test(administrador, login_url='login')
 def admin_produto_editar(request, id):
